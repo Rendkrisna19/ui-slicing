@@ -1,8 +1,9 @@
 import React from "react";
 import TrainerColumn from "./components/TrainerColumn";
 import CenterEmpty from "./components/CenterEmpty";
+import BanButton from "./components/BanButton";
 
-// aset
+// aset (import)
 import bgDesktop from "./assets/bg.png";
 import forbidIcon from "./assets/BanCard.png";
 import trainerAvatar from "./assets/Avatar.png";
@@ -35,41 +36,40 @@ export default function App() {
         backgroundPosition: "center",
       }}
     >
+      {/* overlay lembut ungu → oranye */}
       <div className="min-h-screen w-full bg-gradient-to-r from-[#5f69f5]/60 via-transparent to-[#ff8a3d]/60 flex items-center">
-        {/* BOARD */}
         <div className="relative mx-auto w-[96%] max-w-[1380px] px-4 md:px-8 py-6 md:py-10">
-          <div className="relative rounded-[22px] bg-white/10 backdrop-blur-sm ring-1 ring-white/15 shadow-[0_18px_50px_rgba(0,0,0,0.35)] px-5 md:px-8 py-6 md:py-10">
-            {/* ban buttons */}
-            <img
-              src={forbidIcon}
-              alt="ban-left"
-              className="absolute left-5 top-5 h-12 w-12 md:h-14 md:w-14 select-none"
-              draggable="false"
-            />
-            <img
-              src={forbidIcon}
-              alt="ban-right"
-              className="absolute right-5 top-5 h-12 w-12 md:h-14 md:w-14 select-none"
-              draggable="false"
-            />
 
-            {/* grid 3 kolom */}
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-              {/* kiri */}
-              <div className="md:col-span-3">
-                <TrainerColumn side="left" trainers={leftTrainers} />
-              </div>
+          {/* GRID 3 KOLOM */}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
 
-              {/* tengah kosong */}
-              <div className="md:col-span-6">
-                <CenterEmpty />
-              </div>
-
-              {/* kanan */}
-              <div className="md:col-span-3">
-                <TrainerColumn side="right" trainers={rightTrainers} />
-              </div>
+            {/* === KIRI === */}
+            <div className="md:col-span-3 relative">
+              {/* Ban button: di atas card pertama */}
+              <BanButton
+                icon={forbidIcon}
+                side="left"
+                className="absolute -top-12 left-1/2 -translate-x-3/2"
+              />
+              <TrainerColumn side="left" trainers={leftTrainers} />
             </div>
+
+            {/* === TENGAH === */}
+            <div className="md:col-span-6">
+              <CenterEmpty />
+            </div>
+
+            {/* === KANAN === */}
+            <div className="md:col-span-3 relative">
+              {/* Ban button: di atas card pertama */}
+              <BanButton
+                icon={forbidIcon}
+                side="right"
+                className="absolute -top-12 left-2/3 -translate-x-1/2"
+              />
+              <TrainerColumn side="right" trainers={rightTrainers} />
+            </div>
+
           </div>
         </div>
       </div>
